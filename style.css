@@ -1,0 +1,839 @@
+
+/* =========================================
+   SECOND LIFE — INTERACTIVE LAB
+   HOMEPAGE PRINCIPALE
+========================================= */
+
+/* FONT */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=DM+Serif+Display:ital@0;1&display=swap');
+
+
+/* =========================================
+   COLORI SECOND LIFE
+========================================= */
+
+:root {
+    --sfondo: #F6F3EB;
+    --verde: #203B2E;
+    --verde-secondario: #64786B;
+    --bianco: #FFFEFA;
+    --bordo: #DCE1D8;
+
+    --lime: #D0DF00;
+    --arancione: #FF8D00;
+    --viola: #944E87;
+
+    /* PARAMETRI DEL PATTERN */
+
+    --dimensione-pattern: 400px;
+    --opacita-classica: 0.32;
+    --opacita-select: 0.35;
+}
+
+
+/* =========================================
+   IMPOSTAZIONI GENERALI
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    position: relative;
+
+    min-height: 100vh;
+    overflow-x: hidden;
+
+    background: var(--sfondo);
+    color: var(--verde);
+
+    font-family: "DM Sans", sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    max-width: 100%;
+}
+
+
+/* =========================================
+   PATTERN CON LE DUE GALASSIE
+   PROPORZIONI ORIGINALI CONSERVATE
+========================================= */
+
+.sfondo-galassie {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* NASCONDIAMO I VECCHI ELEMENTI */
+
+.sfondo-galassie .galassia-bg {
+    display: none;
+}
+
+
+/* GALASSIA CLASSICA RIPETUTA */
+
+.sfondo-galassie::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background-image:
+        url("immagini/galassia-classica.png");
+
+    background-repeat: repeat;
+
+    /*
+       LARGHEZZA FISSA, ALTEZZA AUTOMATICA.
+       LA GALASSIA NON SI DEFORMA.
+    */
+
+    background-size:
+        var(--dimensione-pattern) auto;
+
+    background-position: -90px -100px;
+
+    opacity: var(--opacita-classica);
+}
+
+
+/* GALASSIA SELECTION RIPETUTA */
+
+.sfondo-galassie::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background-image:
+        url("immagini/galassia-select.png");
+
+    background-repeat: repeat;
+
+    /*
+       ANCHE QUESTA MANTIENE LE
+       PROPORZIONI ORIGINALI.
+    */
+
+    background-size:
+        var(--dimensione-pattern) auto;
+
+    /*
+       SFALSAMENTO RISPETTO ALLA CLASSICA
+       PER CREARE L'EFFETTO PATTERN.
+    */
+
+    background-position: 110px 100px;
+
+    opacity: var(--opacita-select);
+}
+
+
+/* =========================================
+   CONTENITORE PRINCIPALE
+========================================= */
+
+.pagina {
+    position: relative;
+    z-index: 1;
+
+    width: min(1120px, calc(100% - 64px));
+    margin: 0 auto;
+}
+
+
+/* =========================================
+   HERO — PARTE SUPERIORE
+========================================= */
+
+.hero {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.15fr)
+        minmax(0, 0.85fr);
+
+    grid-template-areas:
+        "brand lab"
+        "testi galassia";
+
+    align-items: center;
+
+    column-gap: 55px;
+    row-gap: 65px;
+
+    padding: 35px 0 75px;
+}
+
+
+/* LOGO TESTUALE */
+
+.mini-brand {
+    grid-area: brand;
+
+    font-family: "DM Serif Display", serif;
+    font-size: 34px;
+    font-style: italic;
+
+    letter-spacing: -1px;
+    color: var(--verde);
+}
+
+
+/* INTERACTIVE LAB */
+
+.mini-lab {
+    grid-area: lab;
+    justify-self: end;
+
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+
+    color: var(--verde-secondario);
+}
+
+
+/* =========================================
+   TITOLI DELLA HOMEPAGE
+========================================= */
+
+.titoli-hero {
+    grid-area: testi;
+
+    position: relative;
+    z-index: 2;
+
+    padding: 20px 0;
+}
+
+.sottotitolo {
+    margin-bottom: 25px;
+
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+
+    color: var(--verde-secondario);
+}
+
+.titoli-hero h1 {
+    font-size: clamp(42px, 5.1vw, 76px);
+    font-weight: 800;
+
+    line-height: 1.08;
+    letter-spacing: -3px;
+
+    color: var(--verde);
+}
+
+.titoli-hero h1 span {
+    display: block;
+}
+
+
+/* PENNELLATA VERDE LIME */
+
+.evidenza {
+    position: relative;
+    isolation: isolate;
+
+    width: fit-content;
+    max-width: 100%;
+
+    padding: 4px 10px 7px 5px;
+}
+
+.evidenza::before {
+    content: "";
+
+    position: absolute;
+    z-index: -1;
+
+    left: -8px;
+    right: -5px;
+    top: 37%;
+    bottom: 4%;
+
+    background: var(--lime);
+
+    transform: rotate(-1.5deg);
+
+    clip-path: polygon(
+        0% 15%,
+        7% 3%,
+        22% 10%,
+        42% 0%,
+        65% 8%,
+        82% 0%,
+        100% 14%,
+        98% 90%,
+        83% 97%,
+        63% 91%,
+        44% 100%,
+        21% 93%,
+        0% 100%
+    );
+}
+
+
+/* FRASE SOTTO AL TITOLO */
+
+.intro {
+    margin-top: 30px;
+
+    font-family: "DM Serif Display", serif;
+    font-size: 22px;
+    font-style: italic;
+
+    line-height: 1.5;
+
+    color: var(--verde);
+}
+
+
+/* =========================================
+   GALASSIA PRINCIPALE
+========================================= */
+
+.hero-galassia {
+    grid-area: galassia;
+
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 0;
+    padding: 12px;
+}
+
+
+/* ALONE DECORATIVO */
+
+.hero-galassia::before {
+    content: "";
+
+    position: absolute;
+
+    width: 90%;
+    aspect-ratio: 1;
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle,
+        rgba(220, 225, 216, 0.60) 0%,
+        rgba(246, 243, 235, 0) 72%
+    );
+
+    z-index: -1;
+}
+
+
+/* GALASSIA ORIGINALE */
+
+.galassia-principale {
+    display: block;
+
+    width: 100%;
+    max-width: 440px;
+    height: auto;
+
+    object-fit: contain;
+
+    filter: drop-shadow(
+        0 15px 20px rgba(32, 59, 46, 0.08)
+    );
+
+    animation: galassiaFluttua 7s ease-in-out infinite;
+}
+
+@keyframes galassiaFluttua {
+
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+
+/* =========================================
+   SEZIONE DELLE ESPERIENZE
+========================================= */
+
+.sezione-esperienze {
+    position: relative;
+
+    padding: 45px 0 105px;
+}
+
+.titolo-sezione {
+    max-width: 710px;
+    margin-bottom: 36px;
+}
+
+.numero-sezione {
+    margin-bottom: 15px;
+
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+
+    color: var(--verde-secondario);
+}
+
+.titolo-sezione h2 {
+    margin-bottom: 15px;
+
+    font-size: clamp(27px, 4vw, 43px);
+    font-weight: 800;
+
+    line-height: 1.12;
+    letter-spacing: -1.5px;
+
+    color: var(--verde);
+}
+
+.testo-sezione {
+    max-width: 610px;
+
+    font-size: 15px;
+    line-height: 1.75;
+
+    color: var(--verde-secondario);
+}
+
+
+/* =========================================
+   GRIGLIA DELLE QUATTRO ESPERIENZE
+========================================= */
+
+.griglia-esperienze {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 20px;
+}
+
+
+/* CARD GENERALI */
+
+.card-esperienza {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-end;
+
+    min-height: 255px;
+
+    padding: 31px;
+
+    overflow: hidden;
+
+    border-radius: 18px;
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.numero-card {
+    position: absolute;
+
+    top: 29px;
+    left: 31px;
+
+    font-size: 12px;
+    font-weight: 800;
+
+    letter-spacing: 1.5px;
+}
+
+.card-esperienza h3 {
+    position: relative;
+    z-index: 1;
+
+    margin-bottom: 10px;
+
+    font-size: clamp(25px, 3vw, 36px);
+    font-weight: 800;
+
+    line-height: 1.12;
+    letter-spacing: -1px;
+}
+
+.card-esperienza p {
+    position: relative;
+    z-index: 1;
+
+    max-width: 340px;
+
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+
+/* DECORAZIONI DELLE CARD */
+
+.card-esperienza::before {
+    content: "";
+
+    position: absolute;
+
+    width: 240px;
+    height: 240px;
+
+    right: -95px;
+    top: -105px;
+
+    border: 2px solid currentColor;
+    border-radius: 50%;
+
+    opacity: 0.18;
+
+    pointer-events: none;
+}
+
+.card-esperienza::after {
+    content: "↗";
+
+    position: absolute;
+
+    top: 20px;
+    right: 27px;
+
+    font-size: 30px;
+    font-weight: 400;
+
+    opacity: 0.85;
+
+    transition: transform 0.3s ease;
+}
+
+.card-esperienza:hover {
+    transform: translateY(-6px);
+
+    box-shadow:
+        0 18px 30px rgba(32, 59, 46, 0.13);
+}
+
+.card-esperienza:hover::after {
+    transform: translate(4px, -4px);
+}
+
+.card-esperienza:focus-visible {
+    outline: 4px solid var(--verde);
+    outline-offset: 4px;
+}
+
+
+/* =========================================
+   COLORI DELLE QUATTRO CARD
+========================================= */
+
+.card-6r {
+    background: var(--verde);
+    color: #FFFFFF;
+}
+
+.card-cruciverba {
+    background: var(--lime);
+    color: var(--verde);
+}
+
+.card-memory {
+    background: var(--arancione);
+    color: var(--verde);
+}
+
+.card-rimetti {
+    background: var(--viola);
+    color: #FFFFFF;
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.footer-lab {
+    padding: 25px 0 35px;
+
+    border-top: 1px solid var(--bordo);
+
+    text-align: center;
+}
+
+.footer-lab p {
+    font-size: 11px;
+    font-weight: 700;
+
+    letter-spacing: 1.5px;
+
+    color: var(--verde-secondario);
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 900px) {
+
+    .pagina {
+        width: min(100% - 48px, 780px);
+    }
+
+    .hero {
+        grid-template-columns:
+            minmax(0, 1fr)
+            minmax(0, 0.85fr);
+
+        column-gap: 20px;
+        row-gap: 45px;
+
+        padding-bottom: 55px;
+    }
+
+    .titoli-hero h1 {
+        font-size: clamp(38px, 5vw, 58px);
+        letter-spacing: -2px;
+    }
+
+    .intro {
+        font-size: 19px;
+    }
+
+    .card-esperienza {
+        min-height: 235px;
+    }
+
+    /* PATTERN TABLET SENZA DEFORMAZIONI */
+
+    :root {
+        --dimensione-pattern: 330px;
+        --opacita-classica: 0.30;
+        --opacita-select: 0.33;
+    }
+
+    .sfondo-galassie::before {
+        background-position: -75px -80px;
+    }
+
+    .sfondo-galassie::after {
+        background-position: 90px 85px;
+    }
+}
+
+
+/* =========================================
+   SMARTPHONE
+========================================= */
+
+@media (max-width: 650px) {
+
+    :root {
+        --dimensione-pattern: 260px;
+        --opacita-classica: 0.25;
+        --opacita-select: 0.29;
+    }
+
+    .sfondo-galassie::before {
+        background-position: -60px -70px;
+    }
+
+    .sfondo-galassie::after {
+        background-position: 70px 60px;
+    }
+
+    .pagina {
+        width: calc(100% - 36px);
+    }
+
+    /* HERO VERTICALE */
+
+    .hero {
+        display: grid;
+
+        grid-template-columns: minmax(0, 1fr);
+
+        grid-template-areas:
+            "brand"
+            "lab"
+            "testi"
+            "galassia";
+
+        row-gap: 14px;
+
+        padding: 27px 0 35px;
+    }
+
+    .mini-brand {
+        font-size: 30px;
+    }
+
+    .mini-lab {
+        justify-self: start;
+
+        font-size: 10px;
+        letter-spacing: 1.5px;
+    }
+
+    .titoli-hero {
+        padding: 27px 0 10px;
+    }
+
+    .sottotitolo {
+        font-size: 10px;
+        line-height: 1.5;
+
+        margin-bottom: 22px;
+    }
+
+    .titoli-hero h1 {
+        font-size: clamp(34px, 9.2vw, 52px);
+
+        line-height: 1.12;
+        letter-spacing: -2px;
+    }
+
+    .evidenza {
+        padding-right: 5px;
+    }
+
+    .intro {
+        margin-top: 24px;
+        font-size: 19px;
+    }
+
+    .hero-galassia {
+        padding: 0;
+        margin: 10px auto 0;
+
+        width: 100%;
+        max-width: 360px;
+    }
+
+    .galassia-principale {
+        max-width: 340px;
+    }
+
+    /* ESPERIENZE */
+
+    .sezione-esperienze {
+        padding: 25px 0 65px;
+    }
+
+    .titolo-sezione h2 {
+        font-size: 28px;
+    }
+
+    .testo-sezione {
+        font-size: 14px;
+    }
+
+    /* CARD VERTICALI */
+
+    .griglia-esperienze {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 15px;
+    }
+
+    .card-esperienza {
+        min-height: 190px;
+        padding: 25px;
+    }
+
+    .numero-card {
+        top: 23px;
+        left: 25px;
+    }
+
+    .card-esperienza h3 {
+        font-size: 29px;
+    }
+
+    .card-esperienza p {
+        font-size: 13px;
+    }
+
+    .footer-lab {
+        padding: 22px 0 30px;
+    }
+
+    .footer-lab p {
+        font-size: 9px;
+        line-height: 1.6;
+    }
+}
+
+
+/* =========================================
+   SCHERMI MOLTO PICCOLI
+========================================= */
+
+@media (max-width: 370px) {
+
+    .titoli-hero h1 {
+        font-size: 32px;
+        letter-spacing: -1.5px;
+    }
+
+    .card-esperienza h3 {
+        font-size: 25px;
+    }
+}
+
+
+/* =========================================
+   ACCESSIBILITÀ
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    .galassia-principale {
+        animation: none;
+    }
+
+    .card-esperienza,
+    .card-esperienza::after {
+        transition: none;
+    }
+}
